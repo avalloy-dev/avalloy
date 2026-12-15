@@ -72,7 +72,9 @@ left, a trailing control right. `CommandPaletteView` is the [palette](/core/comm
 
 `FontCatalog` is the faces one axis offers, UI, mono or display, and how to apply the picked
 one: the family, its own OpenType features, and its own plain and emphatic weights, because
-neither travels with a family name. `FontFaceDef` is one bundled face. `FontFaceVerification`
+neither travels with a family name. A "Theme default" pick keeps the theme's family and takes
+the features and weights of the catalog face with that family (`FaceForFamily`).
+`FontFaceDef` is one bundled face. `FontFaceVerification`
 checks a face delivers what it declared against the live font manager, because Avalonia
 answers a missing weight by emboldening and a missing italic by shearing, silently.
 `CapCentering` optically centres a capital in a box using the face's real cap height.

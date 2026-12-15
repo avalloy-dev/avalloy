@@ -11,6 +11,7 @@
     <UserControl.Styles>
         <Style Selector="vc|AlloyTextBox.monolines">
             <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+            <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
             <Setter Property="TextWrapping" Value="NoWrap"/>
         </Style>
     </UserControl.Styles>

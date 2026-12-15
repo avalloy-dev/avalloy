@@ -274,7 +274,7 @@
                                         IsVisible="{TemplateBinding Prefix,
                                                     Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                                     <TextBlock Text="{TemplateBinding Prefix}" VerticalAlignment="Center"
-                                               FontFamily="{DynamicResource Font.Mono}" FontSize="13" FontWeight="Medium"
+                                               FontFamily="{DynamicResource Font.Mono}" FontFeatures="{DynamicResource Font.Mono.Features}" FontSize="13" FontWeight="Medium"
                                                Foreground="{DynamicResource Text.Secondary}"/>
                                 </Border>
                                 <Grid Grid.Column="1" Margin="{TemplateBinding Padding}" RowDefinitions="*,Auto">
@@ -354,11 +354,11 @@
                                     <Grid Grid.Row="1" Margin="0,8,0,0" ColumnDefinitions="*,Auto"
                                           IsVisible="{TemplateBinding HasFooter}">
                                         <TextBlock Grid.Column="0" Text="{TemplateBinding FooterHint}"
-                                                   FontFamily="{DynamicResource Font.Mono}" FontSize="11" FontWeight="Medium"
+                                                   FontFamily="{DynamicResource Font.Mono}" FontFeatures="{DynamicResource Font.Mono.Features}" FontSize="11" FontWeight="Medium"
                                                    Foreground="{DynamicResource Text.Muted}"/>
                                         <TextBlock Grid.Column="1" Text="{TemplateBinding CounterText}"
                                                    IsVisible="{TemplateBinding ShowCounter}" Margin="9,0,0,0"
-                                                   FontFamily="{DynamicResource Font.Mono}" FontSize="11" FontWeight="Medium"
+                                                   FontFamily="{DynamicResource Font.Mono}" FontFeatures="{DynamicResource Font.Mono.Features}" FontSize="11" FontWeight="Medium"
                                                    Foreground="{DynamicResource Text.Muted}"/>
                                     </Grid>
                                 </Grid>
@@ -368,7 +368,7 @@
                                         IsVisible="{TemplateBinding Suffix,
                                                     Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                                     <TextBlock Text="{TemplateBinding Suffix}" VerticalAlignment="Center"
-                                               FontFamily="{DynamicResource Font.Mono}" FontSize="13" FontWeight="Medium"
+                                               FontFamily="{DynamicResource Font.Mono}" FontFeatures="{DynamicResource Font.Mono.Features}" FontSize="13" FontWeight="Medium"
                                                Foreground="{DynamicResource Text.Secondary}"/>
                                 </Border>
                             </Grid>
@@ -394,6 +394,7 @@
         </Style>
         <Style Selector="^ /template/ Border.stepbtn TextBlock">
             <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+            <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
             <Setter Property="FontSize" Value="9"/>
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
@@ -514,6 +515,7 @@
         <!-- Number: mono value, stepper hugs the right edge tighter (spec 7,8 pad on the trailing side). -->
         <Style Selector="^.number">
             <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+            <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
             <Setter Property="Padding" Value="12,7,8,7"/>
         </Style>
     </ControlTheme>

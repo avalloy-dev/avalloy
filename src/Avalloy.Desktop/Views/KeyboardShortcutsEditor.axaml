@@ -52,6 +52,7 @@
              style: code font, muted, vertically centered across the two lines. -->
         <Style Selector="TextBlock.command-gestures">
             <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+            <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
             <Setter Property="FontSize" Value="{DynamicResource Size.Caption}"/>
             <Setter Property="Foreground" Value="{DynamicResource Text.Muted}"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
@@ -77,6 +78,7 @@
         <!-- Existing-gesture chips: tiny inline read-only TextBox + × button. -->
         <Style Selector="TextBox.gesture-chip">
             <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+            <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
             <Setter Property="FontSize" Value="{DynamicResource Size.Caption}"/>
             <Setter Property="MinWidth" Value="100"/>
             <Setter Property="IsReadOnly" Value="True"/>
@@ -201,7 +203,7 @@
                                            Text="{Binding DisplayName}"
                                            Foreground="{DynamicResource Text.Primary}"/>
                                 <TextBlock FontSize="{DynamicResource Size.Caption}"
-                                           FontFamily="{DynamicResource Font.Mono}"
+                                           FontFamily="{DynamicResource Font.Mono}" FontFeatures="{DynamicResource Font.Mono.Features}"
                                            Foreground="{DynamicResource Text.Muted}"
                                            Text="{Binding CommandName}"/>
                             </StackPanel>

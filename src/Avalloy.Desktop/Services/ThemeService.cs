@@ -74,7 +74,9 @@ public sealed class ThemeService : IThemeController
     /// <param name="logger">Optional diagnostics.</param>
     /// <param name="monoFonts">Optional <see cref="FontCatalog"/> of selectable monospace faces. When the
     /// resolved <see cref="IAppearanceModel.MonoFont"/> names a face carrying a family, it overrides the theme's
-    /// <c>Font.Mono</c>; a <see cref="FontFaceDef.ThemeDefault"/> face leaves the theme's value alone.
+    /// <c>Font.Mono</c>; a <see cref="FontFaceDef.ThemeDefault"/> face leaves the theme's value alone and applies
+    /// the features and weights of the catalog face with that family, when the catalog has one — so list the
+    /// faces your themes name, or a theme gets their family without their features.
     /// Build it with the family key pointed at that resource: <c>new FontCatalog(FontAxis.Code, faces,
     /// familyKey)</c>, passing the default family key for its axis.</param>
     /// <param name="uiFonts">Optional catalog of selectable UI/proportional faces. Same contract as
@@ -235,13 +237,19 @@ public sealed class ThemeService : IThemeController
 
         // Phase 4e: resolve the user's font preferences (mono + UI) against the registered catalogs into the
         // Alloy font resources. A pick carrying a family overrides the theme; the catalogs' "Theme default"
-        // entry carries none and leaves the theme's value standing (see FontChoice).
+        // entry carries none, leaves the theme's family standing, and applies that family's catalog face's
+        // features and weights (see FontCatalog.Apply).
         ApplyFontPreferences(prefs);
 
         // Phase 5: per-token user overrides (editor session buffer + persisted
         // prefs), layered last so an explicitly-tweaked token wins. Schema tokens
         // only — directives route through the Phase 2 engine call.
         ApplySchemaOverrides(overrides);
+
+        // Phase 5b: an override can replace the family a "Theme default" pick resolved its face from at 4e, so
+        // resolve that pick again against the overridden family — otherwise Georgia would render with the
+        // theme face's stylistic sets and weights.
+        ReapplyDeferredFontsAfterOverrides(prefs, overrides);
 
         // Phase 6: derive the last of the font tokens. Runs AFTER overrides — it used to run at
         // phase 5, i.e. before them, which is why every font knob in the theme editor was
@@ -339,13 +347,40 @@ public sealed class ThemeService : IThemeController
     /// <summary>Phase 4e — resolve the user's mono + UI font picks against the registered catalogs.</summary>
     private void ApplyFontPreferences(IAppearanceModel prefs)
     {
-        // FontCatalog.Apply writes the family onto the catalog's own familyKey (Alloy* here) and, alongside it,
-        // the picked face's OpenType features and its plain/emphatic weights. A DEFER face (null family) skips
-        // the family write only — leaving the resource exactly as the theme, or the phase-3b baseline, left it.
-        // That used to Remove the key, which meant a theme could never own its own font: the pref layer wiped
-        // it on every apply.
+        // FontCatalog.Apply writes the family onto the catalog's own familyKey (Font.Ui / Font.Mono) and,
+        // alongside it, the picked face's OpenType features and its plain/emphatic weights. A DEFER face (null
+        // family) skips the family write — leaving the resource exactly as the theme, or the phase-3b baseline,
+        // left it — and takes its features and weights from the catalog face whose family that is, so a theme
+        // that names a face gets the whole face, not just its family. That used to Remove the key, which meant
+        // a theme could never own its own font: the pref layer wiped it on every apply. Ordering matters: this
+        // must run after phases 3 and 3b, because it reads the family they wrote.
         _monoFonts?.Apply(_app.Resources, prefs.MonoFont);
         _uiFonts?.Apply(_app.Resources, prefs.UiFont);
+    }
+
+    /// <summary>Phase 5b — re-resolve a deferring font pick whose family a user override just replaced. A defer
+    /// face never writes the family, only the features and weights of the face it finds — but it DOES write
+    /// those, so any of them the user overrode too (an app schema can expose <c>Font.Ui.Weight</c>) is applied
+    /// again afterwards: an explicitly tweaked token still wins, as phase 5 promises. An explicit pick is left
+    /// alone; its features belong to the face the user chose.</summary>
+    private void ReapplyDeferredFontsAfterOverrides(IAppearanceModel prefs,
+        IReadOnlyDictionary<string, string> overrides)
+    {
+        Reapply(_monoFonts, prefs.MonoFont);
+        Reapply(_uiFonts, prefs.UiFont);
+
+        void Reapply(FontCatalog? catalog, string? id)
+        {
+            if (catalog is null || catalog.Resolve(id).Family is not null
+                || !overrides.ContainsKey(catalog.FamilyKey))
+                return;
+
+            catalog.Apply(_app.Resources, id);
+            var written = new[] { catalog.FeaturesKey, catalog.WeightKey, catalog.WeightPlainKey };
+            ApplySchemaOverrides(overrides
+                .Where(o => written.Contains(o.Key, StringComparer.Ordinal))
+                .ToDictionary(o => o.Key, o => o.Value, StringComparer.Ordinal));
+        }
     }
 
     /// <summary>Phase 3b — the app's fallback fonts, written only when the active theme declared none.

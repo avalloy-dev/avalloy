@@ -317,6 +317,7 @@
     <!-- Trailing shortcut chip text (⌘R). -->
     <Style Selector="TextBlock.ddshortcut">
         <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+        <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
         <Setter Property="FontSize" Value="10"/>
         <Setter Property="FontWeight" Value="Medium"/>
         <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
@@ -333,6 +334,7 @@
          may not contain descendant selectors (throws at theme application as a silent binding error). -->
     <Style Selector="alloyc|AlloySelect:mono ComboBoxItem">
         <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+        <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
     </Style>
 
     <!-- ═══ Preferences vocabulary (PreferencesOverlay + section bodies). ═══ -->
