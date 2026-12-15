@@ -20,6 +20,12 @@ A weight name is whatever a foundry assigned its ramp; two display families at t
 nominal weight can differ by a third in ink. `FontCatalog` writes all three when a face is
 picked, which is what keeps swapping a face a choice rather than a silent restyling.
 
+A theme sets only the family (`Font.Ui`, `Font.Mono`), never features or weights. When the
+font preference is on "Theme default", the catalog face with that family supplies the other
+two, so a theme naming `"AT Name Sans Text, $Default"` gets that face's `ss09` too. Faces
+match on the first family name, ignoring a fallback tail and a bundled `avares://` source. A
+family the catalog doesn't list gets no features and the default weights.
+
 ## Per variant: the templates
 
 Each template defines the same set of keys. Colours come in pairs, `Surface.Pane.Color` and

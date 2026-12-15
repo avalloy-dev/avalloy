@@ -19,6 +19,7 @@
     </Style>
     <Style Selector="TextBlock.lv-status">
         <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+        <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
         <Setter Property="FontSize" Value="{DynamicResource Size.Caption}"/>
         <Setter Property="Foreground" Value="{DynamicResource Text.Muted}"/>
     </Style>
@@ -81,6 +82,7 @@
 
     <Style Selector="TextBlock.lv-time">
         <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+        <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="Foreground" Value="{DynamicResource Text.Muted}"/>
         <Setter Property="VerticalAlignment" Value="Top"/>
@@ -88,6 +90,7 @@
     </Style>
     <Style Selector="TextBlock.lv-category">
         <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+        <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
         <Setter Property="Margin" Value="0,2,10,0"/>
@@ -95,6 +98,7 @@
     </Style>
     <Style Selector="TextBlock.lv-message">
         <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+        <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="Foreground" Value="{DynamicResource Text.Primary}"/>
         <Setter Property="TextWrapping" Value="NoWrap"/>
@@ -102,12 +106,14 @@
     </Style>
     <Style Selector="TextBlock.lv-scopes">
         <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+        <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="Foreground" Value="{DynamicResource Text.Muted}"/>
         <Setter Property="Margin" Value="76,0,0,0"/>
     </Style>
     <Style Selector="SelectableTextBlock.lv-exception">
         <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+        <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="Foreground" Value="{DynamicResource Danger}"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
@@ -125,6 +131,7 @@
     </Style>
     <Style Selector="Border.lv-badge > TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+        <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
         <Setter Property="FontSize" Value="10"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>

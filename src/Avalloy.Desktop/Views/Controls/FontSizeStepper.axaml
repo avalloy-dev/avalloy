@@ -27,6 +27,7 @@
         </Style>
         <Style Selector="Border.fontbtn TextBlock">
             <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+            <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
             <Setter Property="FontSize" Value="12.5"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Foreground" Value="{DynamicResource Text.Quiet}"/>
@@ -36,6 +37,7 @@
         <Style Selector="TextBlock.fontsizeflash">
             <Setter Property="Opacity" Value="0"/>
             <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+            <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="Foreground" Value="{DynamicResource Text.Quiet}"/>
             <Setter Property="Transitions">

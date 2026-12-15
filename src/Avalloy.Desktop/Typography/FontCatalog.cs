@@ -84,20 +84,63 @@ public sealed class FontCatalog
     /// <summary>The resolved family for an id — null for a defer face.</summary>
     public FontFamily? FamilyFor(string? id) => Resolve(id).Family;
 
+    /// <summary>The face this catalog offers for <paramref name="family"/>: the first face, in picker order, whose
+    /// PRIMARY family name matches it (ignoring case). Null when none does, or for a null family.
+    ///
+    /// <para>Only the primary name counts, which is what lets one family be written several ways and still be the
+    /// same face. <c>"AT Name Sans Text, $Default"</c>, a bundled <c>avares://App/Assets/Fonts/ui#AT Name Sans
+    /// Text</c> and a bare <c>"AT Name Sans Text"</c> all name it: Avalonia keys a family with a fallback tail as
+    /// <c>compositefont:…</c> and a bundled one by its source, but <see cref="FontFamily.Name"/> is the first family
+    /// name with both stripped. A fallback STACK therefore matches on the face it asks for first.</para>
+    /// </summary>
+    public FontFaceDef? FaceForFamily(FontFamily? family)
+    {
+        if (family is null) return null;
+        var name = PrimaryName(family);
+        return Faces.FirstOrDefault(f => f.Family is { } candidate
+            && string.Equals(PrimaryName(candidate), name, StringComparison.OrdinalIgnoreCase));
+    }
+
     /// <summary>Write the picked face's family, features and weights onto <paramref name="resources"/>.
     ///
-    /// <para>A DEFER face (null family) skips the family write only: the theme's value stands, which is what makes
-    /// a "Theme default" entry a no-op rather than a clear. Features and weights are always written, including
-    /// when empty, so switching from a face that declares them to one that doesn't actually turns them off.</para>
+    /// <para>A DEFER face (null family) skips the family write: the theme's value stands, which is what makes a
+    /// "Theme default" entry a no-op rather than a clear. Its features and weights then come from the face the
+    /// theme actually put on this axis: the family already in <paramref name="resources"/> under
+    /// <see cref="FamilyKey"/> (written there by the theme, or by the app's baseline) is looked up with
+    /// <see cref="FaceForFamily"/>, and that face's features and weights are written. A theme thereby names a face,
+    /// and the face's catalog entry owns its features; feature tags never become theme tokens. A family with no
+    /// face in the catalog, or no family at all, gets the defer face's own (empty features, default weights).</para>
+    ///
+    /// <para>Only the dictionary's OWN entry is consulted, never a merged dictionary's: the library's default
+    /// stack in <c>Tokens.axaml</c> is not a face anyone chose.</para>
+    ///
+    /// <para>Features and weights are always written, including when empty, so switching from a face that declares
+    /// them to one that doesn't actually turns them off.</para>
     /// </summary>
     public void Apply(IResourceDictionary resources, string? id)
     {
         var face = Resolve(id);
         if (face.Family is { } family) resources[FamilyKey] = family;
+        else face = FaceForFamily(CurrentFamily(resources)) ?? face;
         resources[FeaturesKey] = face.FeatureSet;
         resources[WeightKey] = face.EmphaticWeight;
         resources[WeightPlainKey] = face.PlainWeight;
     }
+
+    /// <summary>The family already written under <see cref="FamilyKey"/>. A string is accepted too, since a
+    /// resource authored in XAML as <c>x:String</c> is a legitimate way to name one.</summary>
+    private FontFamily? CurrentFamily(IResourceDictionary resources) =>
+        resources.TryGetValue(FamilyKey, out var value)
+            ? value switch
+            {
+                FontFamily f => f,
+                string s when !string.IsNullOrWhiteSpace(s) => new FontFamily(s),
+                _ => null,
+            }
+            : null;
+
+    /// <summary>A family's first name, without any quotes a theme put around it.</summary>
+    private static string PrimaryName(FontFamily family) => family.Name.Trim().Trim('"', '\'').Trim();
 
     /// <summary>Convenience over <see cref="Apply(IResourceDictionary, string?)"/> for the application itself —
     /// writing on <c>Application.Resources</c> shadows the same key in any merged dictionary (an owner dictionary

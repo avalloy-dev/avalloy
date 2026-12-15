@@ -48,6 +48,7 @@
          so "TextBlock.mono" alone skips SelectableTextBlock (e.g. a selectable mono code/diff block). -->
     <Style Selector="TextBlock.mono, SelectableTextBlock.mono">
         <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+        <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
         <Setter Property="FontSize" Value="{DynamicResource Size.Caption}"/>
         <Setter Property="Foreground" Value="{DynamicResource Text.Secondary}"/>
     </Style>
@@ -55,6 +56,7 @@
     <!-- Inline code run (mono, ink — vs .mono's muted metadata tone). -->
     <Style Selector="TextBlock.code">
         <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}"/>
+        <Setter Property="FontFeatures" Value="{DynamicResource Font.Mono.Features}"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="Foreground" Value="{DynamicResource Text.Primary}"/>
     </Style>

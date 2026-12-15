@@ -68,8 +68,10 @@ public sealed record FontFaceDef(
         FontWeight plainWeight = FontWeight.Normal, FontWeight emphaticWeight = FontWeight.SemiBold) =>
         new(id, displayName, new FontFamily(uri), hasItalic, features, weights, plainWeight, emphaticWeight);
 
-    /// <summary>The picker's leading "leave it alone" entry: whatever the active theme declares wins. Registered
-    /// under the empty id so an unset preference resolves here.</summary>
+    /// <summary>The picker's leading "leave it alone" entry: whatever the active theme declares wins, and when the
+    /// catalog lists a face with that family, so do that face's features and weights (see
+    /// <see cref="FontCatalog.Apply(Avalonia.Controls.IResourceDictionary, string?)"/>). Registered under the empty
+    /// id so an unset preference resolves here.</summary>
     public static FontFaceDef ThemeDefault(string displayName = "Theme default") =>
         new("", displayName, null);
 }
